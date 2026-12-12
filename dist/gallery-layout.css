@@ -1,0 +1,95 @@
+/* Gallery dimensions have one owner. The landing hero uses its existing styles. */
+html { --gallery-tile:216px; --gallery-gap:16px; }
+html[data-gallery-density=medium] { --gallery-tile:252px; }
+html[data-gallery-density=large] { --gallery-tile:288px; }
+
+.rb-collection { container-type:inline-size; }
+.rb-collection .library-head { margin-bottom:16px; }
+.rb-collection .rb-section-label { font-size:10px; margin-bottom:8px; }
+.rb-collection .library-stats { font-size:11px; gap:16px; }
+.rb-collection .searchbar { height:36px; margin-bottom:18px; padding:0 12px; border-radius:7px; }
+.rb-collection .searchbar input { font-size:12px; height:32px; }
+.rb-collection .search-symbol { width:12px; height:12px; }
+.rb-collection .local-label { font-size:11px; }
+.rb-collection .library-layout { grid-template-columns:148px minmax(0,1fr); gap:22px; }
+.rb-collection .filter-panel { padding-right:16px; }
+.rb-collection .filter-heading { margin-bottom:16px; }
+.rb-collection .filter-heading h2 { font-size:12px; }
+.rb-collection .filter-heading button { font-size:11px; }
+.rb-collection .filter-panel label { font-size:11px; margin-bottom:16px; }
+.rb-collection .filter-panel select { font-size:11px; height:30px; padding:0 8px; }
+.rb-collection .archive-summary { font-size:11px; padding-top:14px; }
+.rb-collection .archive-summary p { font-size:11px; line-height:1.6; }
+.rb-collection .compact-drop { font-size:11px; margin-top:16px; padding:10px 8px; }
+.rb-collection .compact-drop p { font-size:11px; line-height:1.6; }
+.rb-collection .compact-drop button { font-size:11px; min-height:28px; padding:4px 8px; }
+.rb-collection .results-toolbar { height:32px; margin-bottom:8px; }
+.rb-collection .results-toolbar h2 { font-size:13px; }
+.rb-collection .results-toolbar h2 span,.rb-collection .hint,.rb-collection .meta { font-size:11px; }
+.rb-collection .export-menu summary { font-size:11px; }
+
+/* auto-fill keeps empty tracks: a single project cannot stretch across a row. */
+.rb-collection #cards,#main>section.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--gallery-tile)),var(--gallery-tile)));
+  gap:var(--gallery-gap);
+  justify-content:start;
+  align-items:start;
+}
+.rb-collection #cards .project-card { width:100%; min-width:0; }
+.rb-collection #cards .cover,.photo-card>.photo-open>img {
+  display:block; width:100%; height:auto; aspect-ratio:3/2;
+  object-fit:contain; background:#1c1624; border-radius:5px;
+}
+.rb-collection #cards .project-card .info { padding:8px 0; }
+.rb-collection #cards .info h2 { font-size:14px; line-height:1.35; letter-spacing:-.15px; margin:4px 0 6px; }
+.rb-collection #cards .tags { font-size:11px; line-height:1.55; margin:0 0 7px; }
+.rb-collection #cards .project-counts { font-size:11px; gap:8px; }
+.rb-collection #cards .card-bottom { font-size:11px; padding-top:7px; }
+.rb-collection #cards .card-bottom a { font-size:11px; }
+.rb-collection .export-select { left:6px; top:6px; padding:3px 4px; }
+.rb-collection .export-select input { width:12px; height:12px; }
+
+#main>.back { font-size:11px; margin-bottom:12px; }
+.detail-head { max-width:860px; }
+.detail-head h1 { font-size:23px; line-height:1.2; letter-spacing:-.45px; margin:6px 0 9px; }
+.detail-head .meta { font-size:11px; }
+.detail-head .lead { font-size:12px; line-height:1.6; }
+.detail-head p { font-size:12px; line-height:1.7; margin:6px 0; }
+.detail-head+.actions { margin:13px 0; gap:7px; }
+.detail-head+.actions button,.detail-head+.actions .button { font-size:11px; min-height:30px; padding:5px 9px; border-radius:5px; }
+.detail-head~.panel { font-size:11px; line-height:1.7; margin:14px 0; padding:12px 14px; }
+.detail-head~.panel h3 { font-size:12px; margin:0 0 6px; }
+.detail-head~.panel .hint { font-size:11px; margin:6px 0 0; }
+#detail-drop { font-size:11px; padding:10px 12px; margin:14px 0; border-radius:6px; }
+#main>section.grid { margin-top:12px; }
+.photo-card { min-width:0; border-radius:5px; }
+.photo-card>.photo-open { display:block; }
+.photo-card .info { padding:8px 9px 9px; font-size:11px; }
+.photo-card .info .photo-summary p { font-size:11px; line-height:1.5; margin:2px 0; }
+.photo-information { margin-top:6px!important; }
+.photo-information>summary { font-size:11px; min-height:23px; }
+.photo-card .actions { margin:8px 0; gap:6px; }
+.photo-card .actions a,.photo-card label,.photo-card input,.photo-card .badge { font-size:11px; }
+.photo-card button { font-size:11px; min-height:28px; padding:4px 7px; }
+.photo-card .info p { font-size:11px; line-height:1.6; margin:3px 0; }
+.photo-card input { padding:5px 7px; }
+.selection-toolbar { font-size:11px; padding:8px 0 10px; }
+.selection-toolbar button { font-size:11px; min-height:28px; }
+.selection-toolbar [hidden] { display:none!important; }
+
+@media(max-width:760px) {
+  .rb-collection .library-layout { display:block; }
+  .rb-collection .filter-panel { padding:0; gap:10px; }
+  .rb-collection .filter-heading,.rb-collection .filter-panel label { margin:0; }
+  .rb-collection .compact-drop { margin:0; padding:9px 10px; }
+}
+@media(max-width:520px) {
+  .rb-collection #cards,#main>section.grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 12px; }
+  html[data-gallery-density=large] .rb-collection #cards,html[data-gallery-density=large] #main>section.grid { grid-template-columns:minmax(0,min(100%,288px)); }
+  .rb-collection .local-label { display:none; }
+  .rb-collection #cards .info h2 { font-size:13px; }
+  .detail-head h1 { font-size:22px; }
+  .photo-card .info { padding:7px; }
+  .selection-toolbar { gap:9px; }
+}

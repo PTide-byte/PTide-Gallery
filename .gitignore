@@ -1,0 +1,53 @@
+# Personal gallery data and exports must never enter source control.
+data/
+backups/
+exports/
+staging/
+originals/
+thumbs/
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.db
+*.db-*
+*.zip
+*.tar
+*.tar.gz
+*.bak
+
+# Photos are browser-local data. The shipped logo is SVG source.
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.gif
+*.avif
+*.heic
+*.bmp
+*.tif
+*.tiff
+
+# Credentials, local settings and tool state.
+.env
+.env.*
+.npmrc
+.netrc
+.git-credentials
+*credentials*.json
+*.pem
+*.key
+*.p12
+*.pfx
+.sites-runtime/
+.sites-checkout/
+.sites-checkout-*/
+.agents/
+.codex/
+
+# Optional development dependencies and system files.
+node_modules/
+__pycache__/
+.pytest_cache/
+*.log
+.DS_Store
+Thumbs.db

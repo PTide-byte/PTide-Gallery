@@ -1,0 +1,27 @@
+/* Browsing, selecting and sorting each expose only their relevant controls. */
+.photo-select[hidden],.photo-drag-handle[hidden],.photo-cover-badge[hidden],.photo-quick-actions[hidden],#photo-order-tools[hidden],#photo-tools [hidden]{display:none!important}
+.project-actions{position:relative;align-items:center}
+.project-actions>.primary{background:#c4b5fd;color:#24172e;border-color:#c4b5fd}
+.project-more{position:relative;z-index:6;margin:0}
+.project-more>summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;border:1px solid #ffffff24;border-radius:6px;padding:5px 10px;min-height:30px;font-size:11px;background:#211929}
+.project-more>summary::-webkit-details-marker{display:none}
+.project-more[open]>summary{border-color:#ac8ac4}
+.project-more-panel{position:absolute;top:calc(100% + 7px);right:0;min-width:158px;padding:6px;display:grid;gap:2px;background:#24192e;border:1px solid #60456f;border-radius:8px;box-shadow:0 12px 28px #0006}
+.project-more-panel>a,.project-more-panel>button{display:block;text-align:left;width:100%;background:transparent;border:0!important;border-radius:4px;font-size:12px!important;min-height:33px!important;padding:8px 10px!important;color:#e9dff2;text-decoration:none}
+.project-more-panel>a:hover,.project-more-panel>button:hover{background:#ffffff0d}
+.project-more-panel>.danger-button{border-top:1px solid #ffffff15!important;margin-top:3px}
+#photo-order-tools{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap}
+#photo-order-status{font-size:10px;color:#bfa9cf}
+.photo-editing .photo-open{cursor:default}
+.photo-editing .photo-open img{pointer-events:none;user-select:none}
+.photo-editing .photo-card{outline:1px solid #b79ccd35;transition:outline-color .15s}
+.photo-drag-handle{position:absolute;left:8px;top:8px;z-index:3;background:#21152fed!important;color:#f0e5f7;border:1px solid #c7a4e06b!important;display:flex;align-items:center;gap:6px;font-size:12px!important;padding:4px 8px!important;min-height:29px!important;cursor:grab;touch-action:none;user-select:none}
+.photo-drag-handle:active{cursor:grabbing}
+.photo-drag-handle:focus-visible{outline:2px solid #d3b2ee;outline-offset:3px}
+.photo-cover-badge{position:absolute;right:8px;top:8px;z-index:2;padding:5px 7px;font-size:10px;line-height:1.2;background:#d2b6ed;color:#21132b;border-radius:4px;pointer-events:none}
+.photo-quick-actions{display:flex;gap:6px;justify-content:space-between;align-items:center;padding:0 0 9px;margin-bottom:8px;border-bottom:1px solid #ffffff14}
+.photo-quick-actions button{font-size:10px!important;min-height:27px!important;padding:3px 7px!important}
+.photo-cover-button:disabled{color:#bda3cf;opacity:.7;cursor:default}
+.photo-dragging{opacity:.4}
+.photo-card.photo-drop-target{outline:2px solid #d1a8f0;box-shadow:0 0 0 4px #b88ae522}
+@media(max-width:520px){.project-more-panel{right:0;min-width:150px}.photo-drag-handle{min-height:32px!important}.photo-quick-actions{flex-wrap:wrap;justify-content:flex-start}#photo-order-tools{gap:7px}#photo-order-status{max-width:220px}}
